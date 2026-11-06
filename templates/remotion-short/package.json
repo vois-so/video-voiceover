@@ -1,0 +1,30 @@
+{
+  "name": "remotion-short",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A vertical Short with a Vois Studio voiceover and word-by-word captions (Remotion, 1080x1920).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "voice": "node scripts/voiceover.mjs --target remotion --layout tight",
+    "voice:plan": "node scripts/voiceover.mjs --target remotion --layout tight --dry-run",
+    "studio": "remotion studio",
+    "render": "remotion render Short out/short.mp4",
+    "verify": "node scripts/verify.mjs out/short.mp4 --target remotion",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.536",
+    "@remotion/media": "4.0.536",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "remotion": "4.0.536"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

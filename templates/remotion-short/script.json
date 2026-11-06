@@ -1,0 +1,18 @@
+{
+  "voice": "explainers_ai_voices/clara_west",
+  "engine": "expressive",
+  "language": "English",
+  "scenes": [
+    {"id": "hook", "text": "Your listener cannot scroll back.", "label": "Voiceover tip"},
+    {"id": "why", "text": "They hear each word one time, so each word must be clear.", "label": "Why"},
+    {"id": "promise", "text": "So here are three rules for a voiceover that is easy to follow.", "label": "Three rules"},
+    {"id": "rule-1", "text": "Rule one. Use one idea in each sentence.", "label": "Rule 1"},
+    {"id": "rule-1-why", "text": "Short sentences give the voice a place to breathe, and the listener a place to think.", "label": "Rule 1"},
+    {"id": "rule-2", "text": "Rule two. Write numbers the way that you say them.", "label": "Rule 2"},
+    {"id": "rule-2-how", "text": "Write twenty percent as two words, so the voice reads it correctly.", "label": "Rule 2"},
+    {"id": "rule-3", "text": "Rule three. Read every line out loud before you record it.", "label": "Rule 3"},
+    {"id": "rule-3-how", "text": "If you run out of breath, the line is too long, so cut it in two.", "label": "Rule 3"},
+    {"id": "check", "text": "Then check the take with a transcript, and fix each word that came out wrong.", "label": "Check"},
+    {"id": "close", "text": "Use these three rules on your next script, and hear the difference.", "label": "Try it"}
+  ]
+}
