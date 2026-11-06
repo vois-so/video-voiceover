@@ -17,8 +17,6 @@ The ad template is a test. Its sample is an ad for a fictional brand, and each f
 
 Each template operates alone. Copy one folder. The other folders are not necessary.
 
-The [sample videos](https://github.com/vois-so/video-voiceover/releases/tag/v0.1.0) show the result of each template with its sample script.
-
 ## How it works
 
 1. The agent writes `script.json`: the narration of each scene and the text on the screen.
