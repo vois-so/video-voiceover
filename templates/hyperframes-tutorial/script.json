@@ -1,0 +1,15 @@
+{
+  "voice": "explainers_ai_voices/oscar_bell",
+  "engine": "expressive",
+  "language": "English",
+  "lead": 0.3,
+  "tail": 0.6,
+  "heardAs": {"Vois": "voice"},
+  "scenes": [
+    {"id": "intro", "text": "This tutorial adds a voice to a HyperFrames video in three steps."},
+    {"id": "step-1", "text": "First, write the narration in the script file, with one scene for each step."},
+    {"id": "step-2", "text": "Next, run the voice command. Vois Studio speaks each line, and the transcript check makes a new take of a wrong line."},
+    {"id": "step-3", "text": "Then render the video. The captions follow the words, because their times come from the transcript."},
+    {"id": "outro", "text": "When you change a line, run the voice command again. Only that line gets a new take.", "tail": 1.8}
+  ]
+}

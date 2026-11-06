@@ -1,0 +1,19 @@
+{
+  "name": "hyperframes-tutorial",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A step-by-step tutorial video with a Vois Studio voiceover and word-timed captions (HyperFrames, 1920x1080).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "voice": "node scripts/voiceover.mjs --target hyperframes --layout scenes",
+    "voice:plan": "node scripts/voiceover.mjs --target hyperframes --layout scenes --dry-run",
+    "preview": "npx --yes hyperframes@0.9.17 preview",
+    "check": "npx --yes hyperframes@0.9.17 check",
+    "render": "npx --yes hyperframes@0.9.17 render --output renders/tutorial.mp4",
+    "verify": "node scripts/verify.mjs renders/tutorial.mp4 --target hyperframes"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

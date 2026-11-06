@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Tutorial with a Vois Studio voiceover</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="vo-runtime.js"></script>
+    <style>
+      /* Change these values to the colors of your product. */
+      :root {
+        --ground: #0b1020;
+        --panel: #121a2e;
+        --line: #26324d;
+        --ink: #eef2ff;
+        --muted: #93a0bd;
+        --accent: #7dd3fc;
+        --good: #86efac;
+        --bad: #fca5a5;
+        --sans: system-ui, sans-serif;
+        --mono: monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--ink); font-family: var(--sans); }
+      /* Each timed layer fills the frame. */
+      #root > .clip { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+      #backdrop {
+        background:
+          radial-gradient(900px 600px at 85% 10%, rgba(125, 211, 252, 0.14), transparent 70%),
+          radial-gradient(800px 600px at 0% 100%, rgba(167, 139, 250, 0.12), transparent 70%),
+          var(--ground);
+      }
+      .scene { display: flex; align-items: center; gap: 96px; padding: 96px 140px 260px; width: 100%; height: 100%; }
+      .side { width: 560px; flex: none; display: flex; flex-direction: column; gap: 24px; }
+      .badge { display: inline-block; align-self: flex-start; padding: 10px 22px; border-radius: 999px; background: rgba(125, 211, 252, 0.14); color: var(--accent); font-size: 30px; font-weight: 700; }
+      .title { font-size: 76px; line-height: 1.05; font-weight: 800; letter-spacing: -2px; }
+      .note { font-size: 34px; line-height: 1.35; color: var(--muted); }
+      .window { flex: 1; border-radius: 28px; background: var(--panel); border: 2px solid var(--line); overflow: hidden; }
+      .bar { display: flex; gap: 12px; padding: 22px 28px; border-bottom: 2px solid var(--line); }
+      .dot { width: 18px; height: 18px; border-radius: 50%; background: var(--line); }
+      .code { padding: 34px 40px; font-family: var(--mono); font-size: 30px; line-height: 1.6; white-space: pre; }
+      .code .k { color: var(--accent); }
+      .code .s { color: var(--good); }
+      .code .x { color: var(--bad); }
+      .code .m { color: var(--muted); }
+      .center { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 28px; width: 100%; height: 100%; padding: 96px 160px 260px; }
+      .center .badge { align-self: center; }
+      .hero { font-size: 104px; line-height: 1.04; font-weight: 800; letter-spacing: -3px; max-width: 1500px; }
+      .list { display: flex; flex-direction: column; gap: 22px; font-size: 44px; font-weight: 600; text-align: left; }
+      .list span { color: var(--good); margin-right: 18px; }
+      .vo-cue { position: absolute; bottom: 72px; left: 0; right: 0; margin: 0 auto; width: fit-content; max-width: 1500px; padding: 18px 36px; border-radius: 18px; background: rgba(4, 8, 18, 0.78); font-size: 46px; font-weight: 600; line-height: 1.3; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <!-- vois-voiceover:data -->
+<script type="application/json" id="vo-data">{"total":32.867,"scenes":[{"id":"intro","start":0,"end":5},{"id":"step-1","start":5,"end":10.567},{"id":"step-2","start":10.567,"end":18.7},{"id":"step-3","start":18.7,"end":25.633},{"id":"outro","start":25.633,"end":32.866}],"words":[["This",0.42,0.55,0],["tutorial",0.61,1.11,0],["adds",1.11,1.34,0],["a",1.38,1.44,0],["voice",1.44,1.78,0],["to",1.78,1.9,0],["a",1.93,1.97,0],["HyperFrames",1.97,2.76,0],["video",2.76,3.1,0],["in",3.15,3.24,0],["three",3.24,3.58,0],["steps.",3.58,4.12,0],["First,",5.47,5.75,1],["write",5.82,5.87,1],["the",6.23,6.35,1],["narration",6.35,6.98,1],["in",6.98,7.12,1],["the",7.12,7.33,1],["script",7.33,7.75,1],["file,",7.75,8.02,1],["with",8.04,8.31,1],["one",8.31,8.52,1],["scene",8.52,8.87,1],["for",8.87,9.04,1],["each",9.1,9.36,1],["step.",9.36,9.73,1],["Next,",10.957,11.277,2],["run",11.317,11.357,2],["the",11.587,11.737,2],["voice",11.737,12.107,2],["command.",12.107,12.637,2],["Vois",12.957,13.267,2],["Studio",13.267,13.737,2],["speaks",13.737,14.167,2],["each",14.227,14.517,2],["line,",14.517,14.867,2],["and",14.957,15.007,2],["the",15.007,15.137,2],["transcript",15.207,15.617,2],["check",15.617,15.867,2],["makes",15.867,16.167,2],["a",16.267,16.317,2],["new",16.317,16.537,2],["take",16.537,16.627,2],["of",16.947,16.997,2],["a",16.997,17.057,2],["wrong",17.057,17.387,2],["line.",17.387,17.727,2],["Then",19.12,19.32,3],["render",19.32,19.79,3],["the",19.79,20.03,3],["video.",20.03,20.68,3],["The",20.74,20.89,3],["captions",20.89,21.46,3],["follow",21.46,21.88,3],["the",21.89,22.09,3],["words,",22.09,22.31,3],["because",22.61,22.8,3],["their",22.8,23.03,3],["times",23.11,23.46,3],["come",23.48,23.8,3],["from",23.8,24,3],["the",24,24.11,3],["transcript.",24.16,24.8,3],["When",26.033,26.183,4],["you",26.183,26.353,4],["change",26.373,26.733,4],["a",26.733,26.793,4],["line,",26.793,27.093,4],["run",27.313,27.413,4],["the",27.413,27.633,4],["voice",27.633,27.953,4],["command",28.023,28.523,4],["again.",28.523,28.933,4],["Only",29.033,29.243,4],["that",29.303,29.593,4],["line",29.593,29.913,4],["gets",29.913,30.063,4],["a",30.313,30.353,4],["new",30.333,30.583,4],["take.",30.583,30.933,4]],"cues":[[0,11,0.42,4.42],[12,25,5.47,10.03],[26,30,10.957,12.937],[31,35,12.957,14.957],[36,47,14.957,18.027],[48,51,19.12,20.74],[52,63,20.74,25.1],[64,73,26.033,29.033],[74,80,29.033,31.233]]}</script>
+<!-- /vois-voiceover:data -->
+
+    <!-- scripts/voiceover.mjs writes the times: data-duration on [data-vo-root],
+         data-start and data-duration on each [data-vo-scene] and [data-vo-span="all"]. -->
+    <div id="root" data-composition-id="main" data-start="0" data-width="1920" data-height="1080" data-duration="32.867" data-vo-root>
+      <div id="backdrop" class="clip" data-start="0" data-duration="32.867" data-track-index="0" data-vo-span="all"></div>
+
+      <section id="scene-intro" class="clip" data-start="0" data-duration="5" data-track-index="1" data-vo-scene="intro">
+        <div class="center">
+          <div class="badge enter">Tutorial</div>
+          <div class="hero enter">Add a voice to a HyperFrames video</div>
+          <div class="note enter">Three steps with Vois Studio</div>
+        </div>
+      </section>
+
+      <section id="scene-step-1" class="clip" data-start="5" data-duration="5.567" data-track-index="1" data-vo-scene="step-1">
+        <div class="scene">
+          <div class="side">
+            <div class="badge enter">Step 1</div>
+            <div class="title enter">Write the script</div>
+            <div class="note enter">One scene for each step, in script.json.</div>
+          </div>
+          <div class="window enter">
+            <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+            <div class="code"><div class="m">// script.json</div><div>{ <span class="k">"voice"</span>: <span class="s">"explainers_ai_voices/oscar_bell"</span>,</div><div data-vo-cue="narration">  <span class="k">"scenes"</span>: [</div><div data-vo-cue="scene">    { <span class="k">"id"</span>: <span class="s">"step-1"</span>,</div><div data-vo-cue="scene">      <span class="k">"text"</span>: <span class="s">"First, write the narration..."</span> }</div><div data-vo-cue="step">  ] }</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="scene-step-2" class="clip" data-start="10.567" data-duration="8.133" data-track-index="1" data-vo-scene="step-2">
+        <div class="scene">
+          <div class="side">
+            <div class="badge enter">Step 2</div>
+            <div class="title enter">Run the voice command</div>
+            <div class="note enter">A transcript check makes a new take of a wrong line.</div>
+          </div>
+          <div class="window enter">
+            <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+            <div class="code"><div><span class="m">$</span> npm run voice</div><div data-vo-cue="speaks">render intro (take 1)    <span class="s">PASS</span></div><div data-vo-cue="check">render step-1 (take 1)   <span class="x">FAIL: WER 0.25</span></div><div data-vo-cue="take">render step-1 (take 2)   <span class="s">PASS</span></div><div data-vo-cue="line">video: 30.2 s, 5 scenes</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="scene-step-3" class="clip" data-start="18.7" data-duration="6.933" data-track-index="1" data-vo-scene="step-3">
+        <div class="scene">
+          <div class="side">
+            <div class="badge enter">Step 3</div>
+            <div class="title enter">Render the video</div>
+            <div class="note enter">The captions follow the words.</div>
+          </div>
+          <div class="window enter">
+            <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+            <div class="code"><div><span class="m">$</span> npm run render</div><div data-vo-cue="video">renders/tutorial.mp4</div><div class="m" data-vo-cue="captions">captions: times from the transcript</div><div data-vo-cue="because"><span class="m">$</span> npm run verify   <span class="s">PASS</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="scene-outro" class="clip" data-start="25.633" data-duration="7.233" data-track-index="1" data-vo-scene="outro">
+        <div class="center">
+          <div class="hero enter">Change a line. Run it again.</div>
+          <div class="list">
+            <div class="enter" data-vo-cue="change"><span>✓</span>Only the changed line gets a new take</div>
+            <div class="enter" data-vo-cue="new"><span>✓</span>The times and the captions follow</div>
+          </div>
+        </div>
+      </section>
+
+      <div id="captions" class="clip" data-start="0" data-duration="32.867" data-track-index="8" data-vo-span="all"></div>
+
+      <!-- vois-voiceover:audio -->
+<audio id="vo-intro" src="assets/voiceover/lines/intro.wav" data-start="0.3" data-duration="4.1" data-track-index="9" data-volume="1" data-audio-group="voiceover"></audio>
+<audio id="vo-step-1" src="assets/voiceover/lines/step-1.wav" data-start="5.3" data-duration="4.667" data-track-index="9" data-volume="1" data-audio-group="voiceover"></audio>
+<audio id="vo-step-2" src="assets/voiceover/lines/step-2.wav" data-start="10.867" data-duration="7.233" data-track-index="9" data-volume="1" data-audio-group="voiceover"></audio>
+<audio id="vo-step-3" src="assets/voiceover/lines/step-3.wav" data-start="19" data-duration="6.033" data-track-index="9" data-volume="1" data-audio-group="voiceover"></audio>
+<audio id="vo-outro" src="assets/voiceover/lines/outro.wav" data-start="25.933" data-duration="5.133" data-track-index="9" data-volume="1" data-audio-group="voiceover"></audio>
+<!-- /vois-voiceover:audio -->
+    </div>
+
+
+    <script>
+      const vo = window.VoisVoiceover.data();
+      const tl = gsap.timeline({ paused: true });
+
+      // Each scene: its parts come on screen at the scene start.
+      document.querySelectorAll("[data-vo-scene]").forEach((scene) => {
+        const s = vo.scenes.find((x) => x.id === scene.getAttribute("data-vo-scene"));
+        const parts = scene.querySelectorAll(".enter:not([data-vo-cue])");
+        if (!s || !parts.length) return;
+        // The first frame is the thumbnail: the first scene is on screen at 0 s.
+        const from = s.start === 0 ? { y: 24 } : { opacity: 0, y: 36 };
+        const to = s.start === 0 ? { y: 0 } : { opacity: 1, y: 0 };
+        tl.fromTo(parts, from, { ...to, duration: 0.5, stagger: 0.12, ease: "power3.out" }, s.start + 0.05);
+      });
+
+      // A part with data-vo-cue="word" comes on screen when the voice says that word.
+      document.querySelectorAll("[data-vo-cue]").forEach((el) => {
+        const sceneId = el.closest("[data-vo-scene]").getAttribute("data-vo-scene");
+        const at = window.VoisVoiceover.wordTime(vo, sceneId, el.getAttribute("data-vo-cue"));
+        tl.fromTo(el, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, at);
+      });
+
+      // The captions: one cue at a time, the word that the voice says in the accent color.
+      window.VoisVoiceover.captions(tl, document.getElementById("captions"), vo, { now: "#7dd3fc", next: "rgba(238,242,255,0.55)", done: "#eef2ff" });
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
