@@ -1,0 +1,64 @@
+name: checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  public-checks:
+    uses: vois-so/.github/.github/workflows/public-checks.yml@main
+
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        node: ["18", "22"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node }}
+      - name: The template copies are the same as shared/
+        run: node tools/sync-templates.mjs --check
+      - name: Unit and pipeline tests (fake vois-cli and fake transcript tool)
+        run: node --test test/*.test.mjs
+
+  templates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Type check the Remotion templates
+        run: |
+          set -euo pipefail
+          for t in templates/remotion-*/; do
+            echo "::group::$t"
+            (cd "$t" && npm ci --no-audit --no-fund && npx tsc --noEmit)
+            echo "::endgroup::"
+          done
+      - name: Lint the HyperFrames templates after a voice run with the fake vois-cli
+        run: |
+          set -euo pipefail
+          for t in templates/hyperframes-*/; do
+            echo "::group::$t"
+            tmp="$(mktemp -d)"
+            cp -R "$t" "$tmp/t"
+            (
+              cd "$tmp/t"
+              args=$(node -p "require('./package.json').scripts.voice.split(' ').slice(2).join(' ')")
+              node scripts/voiceover.mjs $args --cli "$GITHUB_WORKSPACE/test/fixtures/fake-vois-cli.mjs" --asr none
+              npx --yes hyperframes@0.9.17 lint
+            )
+            echo "::endgroup::"
+          done
