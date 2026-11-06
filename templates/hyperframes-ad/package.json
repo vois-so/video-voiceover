@@ -1,0 +1,19 @@
+{
+  "name": "hyperframes-ad",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A test ad: a 15 second read fitted to its slot, with a Vois Studio voiceover and word-timed captions (HyperFrames, 1080x1080).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "voice": "node scripts/voiceover.mjs --target hyperframes --layout slot",
+    "voice:plan": "node scripts/voiceover.mjs --target hyperframes --layout slot --dry-run",
+    "preview": "npx --yes hyperframes@0.9.17 preview",
+    "check": "npx --yes hyperframes@0.9.17 check",
+    "render": "npx --yes hyperframes@0.9.17 render --output renders/ad.mp4",
+    "verify": "node scripts/verify.mjs renders/ad.mp4 --target hyperframes"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

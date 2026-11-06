@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1080" />
+    <title>Test ad with a Vois Studio voiceover</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="vo-runtime.js"></script>
+    <style>
+      /* Change these values to the colors of your brand. */
+      :root {
+        --ground: #fbf3e6;
+        --ink: #3a2414;
+        --muted: #8a6a52;
+        --accent: #c2410c;
+        --card: #ffffff;
+        --sans: system-ui, sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--ink); font-family: var(--sans); }
+      #root > .clip { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+      #backdrop { background: radial-gradient(700px 520px at 80% 0%, rgba(194, 65, 12, 0.14), transparent 70%), var(--ground); }
+      .stage { width: 100%; height: 100%; padding: 150px 90px 300px; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+      .kicker { font-size: 34px; font-weight: 700; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; }
+      .headline { font-size: 104px; line-height: 1; font-weight: 900; letter-spacing: -3px; }
+      .note { font-size: 40px; color: var(--muted); font-weight: 600; }
+      .chips { display: flex; flex-wrap: wrap; gap: 20px; }
+      .chip { padding: 20px 34px; border-radius: 999px; background: var(--card); font-size: 46px; font-weight: 800; box-shadow: 0 12px 30px rgba(58, 36, 20, 0.12); }
+      .big { font-size: 220px; line-height: 0.9; font-weight: 900; letter-spacing: -8px; color: var(--accent); }
+      .brand { display: flex; align-items: center; gap: 28px; }
+      .mark { width: 120px; height: 120px; border-radius: 30px; background: var(--accent); color: var(--ground); display: flex; align-items: center; justify-content: center; font-size: 72px; font-weight: 900; }
+      #test-mark { pointer-events: none; }
+      .test-badge { position: absolute; top: 40px; right: 40px; padding: 12px 22px; border-radius: 12px; border: 3px solid var(--ink); background: var(--ground); font-size: 28px; font-weight: 800; letter-spacing: 1px; }
+      .vo-cue { position: absolute; bottom: 90px; left: 0; right: 0; margin: 0 auto; width: fit-content; max-width: 900px; padding: 18px 32px; border-radius: 18px; background: var(--ink); font-size: 50px; font-weight: 700; line-height: 1.2; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <!-- vois-voiceover:data -->
+<script type="application/json" id="vo-data">{"total":15,"scenes":[{"id":"hook","start":0,"end":3.433},{"id":"product","start":3.433,"end":8},{"id":"offer","start":8,"end":10.7},{"id":"cta","start":10.7,"end":15}],"words":[["Fresh",0.19,0.4,0],["bread,",0.51,0.79,0],["every",1,1.27,0],["morning,",1.27,2.01,0],["before",2.01,2.4,0],["your",2.4,2.65,0],["first",2.65,2.94,0],["coffee.",3.05,3.4,0],["Northside",3.55,4.05,1],["Bakery",4.05,4.62,1],["bakes",4.62,4.97,1],["sourdough,",4.97,5.63,1],["rye",5.63,6.01,1],["and",6.01,6.21,1],["soft",6.21,6.48,1],["rolls",6.48,6.52,1],["each",6.86,7.08,1],["day",7.23,7.29,1],["at",7.29,7.38,1],["five.",7.45,7.86,1],["This",8.11,8.25,2],["week,",8.26,8.67,2],["your",8.67,8.97,2],["first",8.97,9.33,2],["loaf",9.33,9.62,2],["is",9.62,9.66,2],["half",9.87,10.05,2],["price.",10.05,10.59,2],["Northside",10.83,11.43,3],["Bakery.",11.64,12.36,3],["Come",12.59,12.66,3],["in,",12.76,12.87,3],["and",12.87,13.04,3],["smell",13.17,13.44,3],["the",13.46,13.6,3],["difference.",13.7,14.67,3]],"cues":[[0,3,0.19,2.01],[4,7,2.01,3.55],[8,11,3.55,5.63],[12,19,5.63,8.06],[20,27,8.11,10.79],[28,29,10.83,12.56],[30,35,12.59,14.87]]}</script>
+<!-- /vois-voiceover:data -->
+
+    <!-- scripts/voiceover.mjs writes the times: data-duration on [data-vo-root] is the slot,
+         and each [data-vo-scene] starts when the voice says its first word. -->
+    <div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1080" data-duration="15" data-vo-root>
+      <div id="backdrop" class="clip" data-start="0" data-duration="15" data-track-index="0" data-vo-span="all"></div>
+
+      <section id="scene-hook" class="clip" data-start="0" data-duration="3.433" data-track-index="1" data-vo-scene="hook">
+        <div class="stage">
+          <div class="kicker enter">Northside Bakery</div>
+          <div class="headline enter">Fresh bread every morning</div>
+          <div class="note enter" data-vo-cue="morning">Before your first coffee</div>
+        </div>
+      </section>
+
+      <section id="scene-product" class="clip" data-start="3.433" data-duration="4.567" data-track-index="1" data-vo-scene="product">
+        <div class="stage">
+          <div class="kicker enter">Baked each day at 5 a.m.</div>
+          <div class="chips">
+            <div class="chip" data-vo-cue="sourdough">Sourdough</div>
+            <div class="chip" data-vo-cue="rye">Rye</div>
+            <div class="chip" data-vo-cue="soft">Soft rolls</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="scene-offer" class="clip" data-start="8" data-duration="2.7" data-track-index="1" data-vo-scene="offer">
+        <div class="stage">
+          <div class="kicker enter">This week</div>
+          <div class="big" data-vo-cue="half">50% off</div>
+          <div class="note enter">Your first loaf</div>
+        </div>
+      </section>
+
+      <section id="scene-cta" class="clip" data-start="10.7" data-duration="4.3" data-track-index="1" data-vo-scene="cta">
+        <div class="stage">
+          <div class="brand enter"><div class="mark">N</div><div class="headline">Northside Bakery</div></div>
+          <div class="note enter" data-vo-cue="come">Come in today</div>
+        </div>
+      </section>
+
+      <!-- This template is a test. The brand is not real. Keep the mark until the ad is yours. -->
+      <div id="test-mark" class="clip" data-start="0" data-duration="15" data-track-index="7" data-vo-span="all">
+        <div class="test-badge">TEST AD · NOT A REAL BRAND</div>
+      </div>
+
+      <div id="captions" class="clip" data-start="0" data-duration="15" data-track-index="8" data-vo-span="all"></div>
+
+      <!-- vois-voiceover:audio -->
+<audio id="vo-voiceover" src="assets/voiceover/voiceover.wav" data-start="0" data-duration="15" data-track-index="9" data-volume="1" data-audio-group="voiceover"></audio>
+<!-- /vois-voiceover:audio -->
+    </div>
+
+    <script>
+      const vo = window.VoisVoiceover.data();
+      const tl = gsap.timeline({ paused: true });
+
+      // Each scene: its parts come on screen at the scene start. The first scene is on screen at 0 s.
+      document.querySelectorAll("[data-vo-scene]").forEach((scene) => {
+        const s = vo.scenes.find((x) => x.id === scene.getAttribute("data-vo-scene"));
+        const parts = scene.querySelectorAll(".enter:not([data-vo-cue])");
+        if (!s || !parts.length) return;
+        const from = s.start === 0 ? { y: 20 } : { opacity: 0, y: 40 };
+        const to = s.start === 0 ? { y: 0 } : { opacity: 1, y: 0 };
+        tl.fromTo(parts, from, { ...to, duration: 0.45, stagger: 0.1, ease: "power3.out" }, s.start + 0.03);
+      });
+
+      // A part with data-vo-cue="word" comes on screen when the voice says that word.
+      document.querySelectorAll("[data-vo-cue]").forEach((el) => {
+        const sceneId = el.closest("[data-vo-scene]").getAttribute("data-vo-scene");
+        const at = window.VoisVoiceover.wordTime(vo, sceneId, el.getAttribute("data-vo-cue"));
+        tl.fromTo(el, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, at);
+      });
+
+      window.VoisVoiceover.captions(tl, document.getElementById("captions"), vo, { now: "#fdba74", next: "rgba(251,243,230,0.6)", done: "#fbf3e6" });
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

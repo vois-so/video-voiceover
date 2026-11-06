@@ -1,0 +1,14 @@
+{
+  "voice": "explainers_ai_voices/clara_west",
+  "engine": "omni",
+  "language": "English",
+  "instruct": "warm and friendly, a smile in the voice",
+  "slot": 15,
+  "tolerance": 0.5,
+  "scenes": [
+    { "id": "hook", "text": "Fresh bread, every morning, before your first coffee." },
+    { "id": "product", "text": "Northside Bakery bakes sourdough, rye and soft rolls each day at five." },
+    { "id": "offer", "text": "This week, your first loaf is half price." },
+    { "id": "cta", "text": "Northside Bakery. Come in, and smell the difference." }
+  ]
+}
