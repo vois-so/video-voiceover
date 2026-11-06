@@ -1,0 +1,53 @@
+{
+  "voice": "explainers_ai_voices/clara_west",
+  "engine": "expressive",
+  "language": "English",
+  "lead": 0.3,
+  "tail": 0.5,
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Your reading list is long, and the good links get lost.",
+      "kind": "hook",
+      "title": "Too many saved links?",
+      "subtitle": "The good ones get lost."
+    },
+    {
+      "id": "intro",
+      "text": "Meet Shelf. It saves a link in one tap, and it sorts each link for you.",
+      "kind": "brand",
+      "name": "Shelf",
+      "tagline": "Save it now. Read it later."
+    },
+    {
+      "id": "feature",
+      "text": "Each morning, Shelf picks three short reads that fit your time.",
+      "kind": "feature",
+      "heading": "Three reads each morning",
+      "items": [
+        {
+          "label": "Design",
+          "detail": "5 min",
+          "cue": "picks"
+        },
+        {
+          "label": "Science",
+          "detail": "8 min",
+          "cue": "three"
+        },
+        {
+          "label": "Travel",
+          "detail": "4 min",
+          "cue": "short"
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "text": "Find Shelf in your app store, and read what you saved.",
+      "kind": "cta",
+      "headline": "Read what you saved.",
+      "action": "Get Shelf"
+    }
+  ]
+}

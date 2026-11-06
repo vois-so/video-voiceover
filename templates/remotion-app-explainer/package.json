@@ -1,0 +1,30 @@
+{
+  "name": "remotion-app-explainer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An app explainer video with a Vois Studio voiceover and word-timed captions (Remotion, 1920x1080).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "voice": "node scripts/voiceover.mjs --target remotion --layout scenes",
+    "voice:plan": "node scripts/voiceover.mjs --target remotion --layout scenes --dry-run",
+    "studio": "remotion studio",
+    "render": "remotion render Explainer out/explainer.mp4",
+    "verify": "node scripts/verify.mjs out/explainer.mp4 --target remotion",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.536",
+    "@remotion/media": "4.0.536",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "remotion": "4.0.536"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
