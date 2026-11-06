@@ -1,0 +1,16 @@
+{
+  "name": "video-voiceover",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Remotion and HyperFrames templates with a Vois Studio voiceover, a transcript check with retakes, and captions that follow the words.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "sync": "node tools/sync-templates.mjs",
+    "sync:check": "node tools/sync-templates.mjs --check"
+  },
+  "engines": { "node": ">=18" },
+  "repository": { "type": "git", "url": "git+https://github.com/vois-so/video-voiceover.git" },
+  "homepage": "https://github.com/vois-so/video-voiceover",
+  "license": "MIT"
+}

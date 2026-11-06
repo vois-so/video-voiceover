@@ -1,0 +1,8 @@
+node_modules/
+*.tmp
+.DS_Store
+templates/*/out/
+templates/*/renders/
+templates/*/public/voiceover/
+templates/*/assets/voiceover/
+templates/*/.hyperframes/
