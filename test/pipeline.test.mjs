@@ -171,3 +171,60 @@ test('a slot read changes its speed until the speech fits the slot', () => {
   const speeds = r.calls.filter((c) => c[0] === 'tts').map((c) => Number(c[c.indexOf('--speed') + 1] ?? 1));
   assert.ok(speeds.length >= 1);
 });
+
+test('a paid plan that Vois Studio cannot examine online gets no purchase link', () => {
+  const dir = copyTemplate('remotion-short');
+  const status = { cli_access_enabled: false, next_action: 'connect_and_retry', purchase_url: null, message: null };
+  const r = voice(dir, ['--asr', 'none', '--draft'], { FAKE_VOIS_STATUS: JSON.stringify(status) });
+  assert.equal(r.code, 7);
+  assert.equal(r.renders, 0);
+  assert.match(r.err, /connect the computer to the internet/);
+  assert.doesNotMatch(r.err, /pricing|Show this link/);
+});
+
+test('for connect_and_retry with a message, npm run voice shows the status message as it is', () => {
+  const dir = copyTemplate('remotion-short');
+  const message = "Vois Studio couldn't confirm your paid plan. Connect to the internet and retry.";
+  const status = { cli_access_enabled: false, next_action: 'connect_and_retry', purchase_url: null, message };
+  const r = voice(dir, ['--asr', 'none', '--draft'], { FAKE_VOIS_STATUS: JSON.stringify(status) });
+  assert.equal(r.code, 7);
+  assert.ok(r.err.includes(`${message} Do not show a purchase page.`), r.err);
+  assert.doesNotMatch(r.err, /connect the computer to the internet|pricing|Show this link/);
+});
+
+test('for a deactivation that is not complete, npm run voice shows the license status message', () => {
+  const dir = copyTemplate('remotion-short');
+  const status = { cli_access_enabled: false, license_valid: false, next_action: 'register', purchase_url: 'https://vois.so/pricing#credits' };
+  const message = 'The license server did not complete the deactivation of this device. Try again.';
+  const license = { access: 'validation_unavailable', message };
+  const r = voice(dir, ['--asr', 'none', '--draft'], { FAKE_VOIS_STATUS: JSON.stringify(status), FAKE_VOIS_LICENSE: JSON.stringify(license) });
+  assert.equal(r.code, 7);
+  assert.equal(r.renders, 0);
+  assert.ok(r.err.includes(message), r.err);
+  assert.doesNotMatch(r.err, /pricing|Show this link/);
+  assert.ok(r.calls.some((c) => c[0] === 'license' && c[1] === 'status'));
+});
+
+test('with no license, npm run voice shows the purchase link of vois-cli', () => {
+  const dir = copyTemplate('remotion-short');
+  const status = { cli_access_enabled: false, license_valid: false, next_action: 'register', purchase_url: 'https://vois.so/pricing#credits' };
+  const r = voice(dir, ['--asr', 'none', '--draft'], { FAKE_VOIS_STATUS: JSON.stringify(status) });
+  assert.equal(r.code, 7);
+  assert.match(r.err, /Show this link to the user: https:\/\/vois\.so\/pricing#credits/);
+});
+
+test('a plan without CLI files gets the purchase link of vois-cli', () => {
+  const dir = copyTemplate('remotion-short');
+  const status = { cli_access_enabled: false, next_action: 'upgrade_plan', purchase_url: 'https://vois.so/pro/lifetime-upgrade' };
+  const r = voice(dir, ['--asr', 'none', '--draft'], { FAKE_VOIS_STATUS: JSON.stringify(status) });
+  assert.equal(r.code, 7);
+  assert.match(r.err, /Show this link to the user: https:\/\/vois\.so\/pro\/lifetime-upgrade/);
+});
+
+test('a generation refused with plan_unconfirmed tells the user to connect, not to buy', () => {
+  const dir = copyTemplate('remotion-short');
+  const r = voice(dir, ['--asr', 'none', '--draft'], { FAKE_VOIS_GENERATE_EXIT: '7', FAKE_VOIS_GENERATE_REASON: 'plan_unconfirmed' });
+  assert.equal(r.code, 7);
+  assert.match(r.err, /\(plan_unconfirmed\).*\n.*connect the computer to the internet/);
+  assert.doesNotMatch(r.err, /purchase_url/);
+});
