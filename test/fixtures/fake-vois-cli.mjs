@@ -3,6 +3,10 @@
 // writes a WAV with a tone burst for each word and silence at each comma and full stop,
 // so the speech analysis finds the words and the pauses. --speed makes it faster.
 // FAKE_VOIS_LOG, when set, gets one JSON line for each command.
+// FAKE_VOIS_STATUS, when set, is JSON that replaces fields of the "status" result.
+// FAKE_VOIS_LICENSE, when set, is JSON that replaces fields of the "license status" result.
+// FAKE_VOIS_GENERATE_EXIT and FAKE_VOIS_GENERATE_REASON, when set, make "tts generate" fail
+// with that exit code and data.reason.
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
@@ -11,12 +15,23 @@ const opt = (name) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1
 if (process.env.FAKE_VOIS_LOG) appendFileSync(process.env.FAKE_VOIS_LOG, JSON.stringify(argv) + '\n');
 
 if (argv[0] === 'status') {
-  process.stdout.write(JSON.stringify({ status: 'running', cli_access_enabled: true, license_valid: true, access_mode: 'subscription', plan_code: 'pro', next_action: 'ready', version: 'test' }));
+  const status = { status: 'running', cli_access_enabled: true, license_valid: true, access_mode: 'subscription', plan_code: 'pro', next_action: 'ready', version: 'test' };
+  process.stdout.write(JSON.stringify({ ...status, ...JSON.parse(process.env.FAKE_VOIS_STATUS || '{}') }));
+  process.exit(0);
+}
+if (argv[0] === 'license' && argv[1] === 'status') {
+  const license = { access: 'unregistered', message: null, license: null };
+  process.stdout.write(JSON.stringify({ ...license, ...JSON.parse(process.env.FAKE_VOIS_LICENSE || '{}') }));
   process.exit(0);
 }
 if (argv[0] !== 'tts' || argv[1] !== 'generate') {
   process.stderr.write(JSON.stringify({ error: { code: 64, message: 'unsupported in the fake CLI' } }));
   process.exit(64);
+}
+if (process.env.FAKE_VOIS_GENERATE_EXIT) {
+  const reason = process.env.FAKE_VOIS_GENERATE_REASON;
+  process.stderr.write(JSON.stringify({ error: { code: -32005, message: 'generation refused in the fake CLI', ...(reason ? { data: { reason } } : {}) } }));
+  process.exit(Number(process.env.FAKE_VOIS_GENERATE_EXIT));
 }
 let text = opt('--text');
 if (text === '-') text = readFileSync(0, 'utf8');

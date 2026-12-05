@@ -1,6 +1,6 @@
 {
   "name": "video-voiceover",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Remotion and HyperFrames templates with a Vois Studio voiceover, a transcript check with retakes, and captions that follow the words.",
   "type": "module",
