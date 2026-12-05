@@ -58,7 +58,7 @@ export function findCli(explicit) {
   const found = tried.find((p) => existsSync(p));
   if (!found) {
     throw new VoisError(`vois-cli was not found (looked in: ${tried.join(', ') || 'nothing for this platform'}). `
-      + 'Install Vois Studio from https://vois.so, or pass --cli <path to vois-cli>.', 2);
+      + 'Install Vois Studio from https://vois.so/?utm_source=github&utm_medium=video-voiceover&utm_campaign=oss, or pass --cli <path to vois-cli>.', 2);
   }
   return found;
 }
@@ -114,11 +114,11 @@ export function accessHelp(s, license = null) {
     if (license?.access === 'unregistered') {
       return 'This computer has no license. Tell the user to do the registration in Vois Studio, or to activate a license key with "vois-cli license activate".';
     }
-    return 'Tell the user to open Vois Studio and examine the license in Settings > License.';
+    return 'Tell the user to open Vois Studio. Tell the user to examine the license in Settings > License.';
   }
   const sell = s.next_action === 'buy_credits_or_subscribe' || s.next_action === 'upgrade_plan';
   const link = s.purchase_url || (sell ? `https://vois.so/pricing?${UTM}` : null);
-  if (!link) return 'Tell the user to open Vois Studio and examine the license in Settings > License.';
+  if (!link) return 'Tell the user to open Vois Studio. Tell the user to examine the license in Settings > License.';
   return 'Plans with CLI files: Pro, Subscriber, AppSumo Lifetime Tier 2 or 3, or export credits on Free. '
     + `Show this link to the user: ${link}`;
 }
