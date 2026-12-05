@@ -73,7 +73,7 @@ export const ADVICE = {
   6: 'Export failed. Check that the output folder exists and that you can write to it.',
   7: 'This plan does not include this. CLI files need Pro (or Subscriber, AppSumo Lifetime Tier 2 or 3), or export credits on Free. '
     + 'Omni, Craft and Voice Design need Pro. Show the purchase_url from "vois-cli status --format json" to the user. '
-    + 'If next_action is connect_and_retry, do not show a purchase page. Tell the user to connect to the internet, then run the command again.',
+    + 'If next_action is connect_and_retry, do not show a purchase page. Tell the user to connect to the internet. Then run the command again.',
   8: 'Quota exceeded. Show the purchase_url from "vois-cli status --format json" to the user.',
   9: 'Vois Studio did not answer in time. Check that it responds, then run the command again.',
   10: 'The Sonic queue is full. Wait a few seconds, then run the command again.',
@@ -84,11 +84,14 @@ export const ADVICE = {
   130: 'Cancelled.',
 };
 
+// The repository name in the tags of the vois.so links.
+const UTM = 'utm_source=github&utm_medium=video-voiceover&utm_campaign=oss';
+
 // A paid plan that Vois Studio cannot examine online: "vois-cli status" gives next_action
 // connect_and_retry and no purchase_url, and a command gives data.reason plan_unconfirmed.
 // A purchase does not correct this, so do not send the user to a purchase page.
-export const PLAN_UNCONFIRMED = 'Vois Studio cannot examine the paid plan online. Tell the user to connect the computer to the internet, '
-  + 'then run the command again. Do not show a purchase page.';
+export const PLAN_UNCONFIRMED = 'Vois Studio cannot examine the paid plan online. Tell the user to connect the computer to the internet. '
+  + 'Then run the command again. Do not show a purchase page.';
 
 // A license that Vois Studio does not accept at this time. Examples: a deactivation that is not
 // complete, or an email check that is not complete. "vois-cli status" then gives
@@ -103,14 +106,30 @@ export function accessHelp(s, license = null) {
   if (s.next_action === 'contact_support') {
     return 'Vois Studio found a problem with the export credits. Tell the user to send an email to support@vois.so. Do not show a purchase page.';
   }
-  if (s.next_action === 'register' && LICENSE_NOT_ACCEPTED.has(license?.access) && license.message) {
-    return `${license.message} Do not tell the user to get a license, and do not show a purchase page.`;
+  if (s.next_action === 'register') {
+    if (LICENSE_NOT_ACCEPTED.has(license?.access) && license.message) {
+      return `${license.message} Do not tell the user to get a license. Do not show a purchase page.`;
+    }
+    // Only a "license status" result of "unregistered" shows that the computer has no license.
+    if (license?.access === 'unregistered') {
+      return 'This computer has no license. Tell the user to do the registration in Vois Studio, or to activate a license key with "vois-cli license activate".';
+    }
+    return 'Tell the user to open Vois Studio and examine the license in Settings > License.';
   }
   const sell = s.next_action === 'buy_credits_or_subscribe' || s.next_action === 'upgrade_plan';
-  const link = s.purchase_url || (sell ? 'https://vois.so/pricing' : null);
+  const link = s.purchase_url || (sell ? `https://vois.so/pricing?${UTM}` : null);
   if (!link) return 'Tell the user to open Vois Studio and examine the license in Settings > License.';
   return 'Plans with CLI files: Pro, Subscriber, AppSumo Lifetime Tier 2 or 3, or export credits on Free. '
     + `Show this link to the user: ${link}`;
+}
+
+// The error for a vois-cli command that stops with an error. data.reason plan_unconfirmed gets the advice to
+// connect, not the purchase advice of exit 7.
+export function cliFailure(what, r) {
+  const reason = r.error?.data?.reason;
+  const why = reason ? ` (${reason})` : '';
+  const help = reason === 'plan_unconfirmed' ? PLAN_UNCONFIRMED : ADVICE[r.code] || 'Read the message above.';
+  return new VoisError(`vois-cli ${what} failed with exit ${r.code}${why}: ${r.message}\n  What to do: ${help}`, r.code);
 }
 
 export function runCli(cli, args, input) {
@@ -134,7 +153,9 @@ export function preflight(cli) {
   const r = runCli(cli, ['status']);
   if (r.code !== 0) throw new VoisError(`vois-cli status failed (exit ${r.code}). ${ADVICE[r.code] || r.message}`, r.code);
   const s = r.json || {};
-  if (!s.cli_access_enabled || s.license_valid === false) {
+  // contact_support comes first: Vois Studio can give it with CLI access and export credits.
+  const stop = s.next_action === 'contact_support' || !s.cli_access_enabled || s.license_valid === false;
+  if (stop) {
     const license = s.next_action === 'register' ? licenseStatus(cli) : null;
     throw new VoisError(`This Vois Studio plan cannot write audio files from the CLI now (next_action: ${s.next_action}). ${accessHelp(s, license)}`, 7);
   }
@@ -172,12 +193,7 @@ export function renderLine(cli, o) {
     if (r.code === 0) return r.json || {};
     const retry = (r.code === 10 && attempt <= 5) || (r.code === 9 && attempt <= 2)
       || (r.code === 1 && attempt <= 2 && /restart|retry|connect/i.test(r.message));
-    if (!retry) {
-      const reason = r.error?.data?.reason;
-      const why = reason ? ` (${reason})` : '';
-      const help = reason === 'plan_unconfirmed' ? PLAN_UNCONFIRMED : ADVICE[r.code] || 'Read the message above.';
-      throw new VoisError(`vois-cli tts generate failed with exit ${r.code}${why}: ${r.message}\n  What to do: ${help}`, r.code);
-    }
+    if (!retry) throw cliFailure('tts generate', r);
     log(`  exit ${r.code}, trying again (${attempt})`);
     sleep(r.code === 10 ? 3000 : 1500);
   }

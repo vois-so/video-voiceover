@@ -205,12 +205,23 @@ test('for a deactivation that is not complete, npm run voice shows the license s
   assert.ok(r.calls.some((c) => c[0] === 'license' && c[1] === 'status'));
 });
 
-test('with no license, npm run voice shows the purchase link of vois-cli', () => {
+test('with no license, npm run voice tells the user to register or to activate a key', () => {
   const dir = copyTemplate('remotion-short');
   const status = { cli_access_enabled: false, license_valid: false, next_action: 'register', purchase_url: 'https://vois.so/pricing#credits' };
   const r = voice(dir, ['--asr', 'none', '--draft'], { FAKE_VOIS_STATUS: JSON.stringify(status) });
   assert.equal(r.code, 7);
-  assert.match(r.err, /Show this link to the user: https:\/\/vois\.so\/pricing#credits/);
+  assert.match(r.err, /do the registration in Vois Studio, or to activate a license key/);
+  assert.doesNotMatch(r.err, /pricing|Show this link/);
+});
+
+test('contact_support stops before a generation, also with CLI access and export credits', () => {
+  const dir = copyTemplate('remotion-short');
+  const status = { cli_access_enabled: true, license_valid: true, access_mode: 'payg', credit_balance: 2, next_action: 'contact_support' };
+  const r = voice(dir, ['--asr', 'none', '--draft', '--use-credits'], { FAKE_VOIS_STATUS: JSON.stringify(status) });
+  assert.equal(r.code, 7);
+  assert.equal(r.renders, 0);
+  assert.match(r.err, /support@vois\.so/);
+  assert.ok(!r.calls.some((c) => c[0] === 'tts'), 'no tts generate');
 });
 
 test('a plan without CLI files gets the purchase link of vois-cli', () => {
