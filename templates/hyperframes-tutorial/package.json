@@ -1,6 +1,6 @@
 {
   "name": "hyperframes-tutorial",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "A step-by-step tutorial video with a Vois Studio voiceover and word-timed captions (HyperFrames, 1920x1080).",
   "license": "MIT",

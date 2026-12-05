@@ -1,6 +1,6 @@
 {
   "name": "remotion-app-explainer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "An app explainer video with a Vois Studio voiceover and word-timed captions (Remotion, 1920x1080).",
   "license": "MIT",

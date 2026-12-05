@@ -1,6 +1,6 @@
 {
   "name": "hyperframes-ad",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "A test ad: a 15 second read fitted to its slot, with a Vois Studio voiceover and word-timed captions (HyperFrames, 1080x1080).",
   "license": "MIT",
